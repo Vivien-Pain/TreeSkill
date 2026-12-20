@@ -14,7 +14,7 @@ let M = {
 };
 
 let C = {};
-C.findAC = function(el) {
+C.findAC = function (el) {
   const acRegex = /(AC\d+(?:\.\d+)?)/i;
   let cur = el;
   while (cur && cur !== M.treeDom) {
@@ -28,13 +28,13 @@ C.findAC = function(el) {
   return null;
 };
 
-C.handleNodeClick = function(e) {
+C.handleNodeClick = function (e) {
   const found = C.findAC(e.target);
   if (!found || found.element.classList.contains('node-hidden')) return;
 
   const color = found.element.style.getPropertyValue?.("--active-color") ||
-      getComputedStyle(found.element).getPropertyValue?.("--active-color") ||
-      "#00ff41";
+    getComputedStyle(found.element).getPropertyValue?.("--active-color") ||
+    "#00ff41";
 
   const label = pn.getACLibelle(found.code);
   if (label) {
@@ -49,7 +49,7 @@ C.handleNodeClick = function(e) {
 };
 
 let V = {};
-V.init = function() {
+V.init = function () {
   M.rootPage = htmlToDOM(template);
 
   const bootHTML = `<div class="boot-screen"><div id="boot-log"></div></div>`;
@@ -66,7 +66,7 @@ V.init = function() {
   if (slot) slot.replaceWith(treeDom);
   else M.rootPage.querySelector(".viewport")?.appendChild(treeDom);
 
-  try { M.wiring = initWiring(M.treeDom, pn); } catch (e) {}
+  try { M.wiring = initWiring(M.treeDom, pn); } catch (e) { }
 
   const panelView = new PanelView();
   const panelDom = panelView.dom();
