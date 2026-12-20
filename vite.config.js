@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import path from "path";
 
 export default defineConfig({
-   resolve: {
+  resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
     },
@@ -10,5 +10,5 @@ export default defineConfig({
   build: {
     target: "esnext", //browsers can handle the latest ES features
   },
-  base: "/",
+  base: '/treeskill/',
 });
